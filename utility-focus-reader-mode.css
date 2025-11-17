@@ -1,0 +1,30 @@
+/*
+ * === UTILITY: ACCESSIBILITY (A11Y) FIX ===
+ * Description: Fixes common WCAG failures like link contrast
+ * and adds a highly visible focus ring for keyboard navigation.
+ * Universality: 100% (targets basic HTML elements)
+*/
+
+/* 1. Force all links to be high-contrast and underlined */
+/* (Many themes use light grey, which fails WCAG contrast tests) */
+a {
+  color: #0056b3; /* A strong blue that passes WCAG AA */
+  text-decoration: underline !important; /* Force underline for clarity */
+}
+
+a:hover {
+  color: #003d80; /* Darker on hover */
+}
+
+/* * 2. Add a VERY clear, unmissable focus ring 
+ * (This is the most critical fix for keyboard users)
+*/
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 3px solid #007bff; /* Bright blue outline */
+  outline-offset: 2px;       /* A bit of space from the element */
+  box-shadow: 0 0 5px rgba(0,123,255,0.7); /* A 'glow' effect */
+}

@@ -1,0 +1,48 @@
+/*
+ * === UTILITY: PRINT OPTIMIZER ===
+ * Description: Cleans the page when printing. Hides the
+ * header, footer, nav, and sidebars for a "print-friendly" view.
+ * Universality: 100% (uses a built-in CSS media query)
+*/
+
+@media print {
+  
+  /* 1. Hide all non-essential page elements */
+  .pkp_structure_header,
+  .pkp_navigation_primary,
+  .pkp_navigation_user,
+  .pkp_structure_sidebar,
+  .pkp_structure_footer,
+  .breadcrumb,
+  .article-details .download-links,
+  .article-details .citations,
+  .cmp_notification {
+    display: none !important;
+  }
+
+  /* 2. Ensure the article content takes up the full page */
+  body,
+  .pkp_structure_page,
+  .pkp_structure_main,
+  .article-details,
+  .article-details .article-fulltext {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. Reset fonts to be print-friendly */
+  * {
+    color: #000 !important; /* Force all text to black */
+    background: #fff !important; /* Force white background */
+    font-family: 'Times New Roman', Times, serif !imgportant;
+    font-size: 12pt !important;
+  }
+  
+  /* 4. Remove the ugly URLs that print after links */
+  a:after {
+    content: none !important;
+  }
+}
